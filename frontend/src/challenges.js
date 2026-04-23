@@ -1,0 +1,80 @@
+export const challenges = [
+  {
+    id: 1,
+    title: "Hello World",
+    difficulty: "Easy",
+    description: `Print the text "Hello, World!" to the console.`,
+    examples: [{ output: "Hello, World!" }],
+    expectedOutput: "Hello, World!",
+    hints: [
+      { label: "Python — print()", code: `print("Hello, World!")`, explanation: "The print() function outputs text to the console. Strings must be wrapped in quotes." },
+      { label: "Java — System.out.println()", code: `System.out.println("Hello, World!");`, explanation: "In Java, System.out.println() prints a line to the console. Every statement ends with a semicolon." },
+      { label: "C++ — cout", code: `cout << "Hello, World!" << endl;`, explanation: "In C++, cout is the output stream. Use << to send data to it. endl adds a newline." },
+    ],
+    starter: { Python: ``, Java: `public class Main {\n    public static void main(String[] args) {\n        // Write your code here\n    }\n}`, Cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n    return 0;\n}` },
+  },
+  {
+    id: 2,
+    title: "FizzBuzz",
+    difficulty: "Easy",
+    description: `Print numbers from 1 to 20.\nFor multiples of 3 print "Fizz".\nFor multiples of 5 print "Buzz".\nFor multiples of both 3 and 5 print "FizzBuzz".`,
+    examples: [{ output: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz..." }],
+    expectedOutput: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz",
+    hints: [
+      { label: "Looping 1 to 20", code: `for i in range(1, 21):`, explanation: "range(1, 21) generates numbers from 1 up to (but not including) 21." },
+      { label: "Modulo operator %", code: `if i % 3 == 0:`, explanation: "The % operator gives the remainder of division. If i % 3 == 0, then i is divisible by 3." },
+      { label: "Check both conditions first", code: `if i % 15 == 0:  # FizzBuzz`, explanation: "Check divisibility by 15 (both 3 and 5) first, before checking 3 or 5 individually." },
+    ],
+    starter: { Python: `# Loop from 1 to 20 and print Fizz, Buzz, or FizzBuzz\n`, Java: `public class Main {\n    public static void main(String[] args) {\n        // Loop from 1 to 20\n    }\n}`, Cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Loop from 1 to 20\n    return 0;\n}` },
+  },
+  {
+    id: 3,
+    title: "Fibonacci Sequence",
+    difficulty: "Easy",
+    description: `Print the first 10 numbers of the Fibonacci sequence separated by spaces.\nThe sequence starts with 0 and 1. Each next number is the sum of the two before it.`,
+    examples: [{ output: "0 1 1 2 3 5 8 13 21 34" }],
+    expectedOutput: "0 1 1 2 3 5 8 13 21 34",
+    hints: [
+      { label: "Track two variables", code: `a, b = 0, 1`, explanation: "Keep track of the current and next number. Start with a=0 and b=1." },
+      { label: "Swap and advance", code: `a, b = b, a + b`, explanation: "After each step, move b into a, and compute the new b as the sum of the old a and b." },
+      { label: "Collect results", code: `result.append(str(a))`, explanation: "Append each number as a string to a list, then join with spaces at the end." },
+    ],
+    starter: { Python: `# Print first 10 Fibonacci numbers separated by spaces\n`, Java: `public class Main {\n    public static void main(String[] args) {\n        // Print first 10 Fibonacci numbers\n    }\n}`, Cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Print first 10 Fibonacci numbers\n    return 0;\n}` },
+  },
+  {
+    id: 4,
+    title: "Reverse a String",
+    difficulty: "Medium",
+    description: `Read a string from the input panel and print it reversed.\n\nInput: A single line string.\nOutput: The reversed string.\n\nTip: Type your test string in the stdin/input panel on the right before running.`,
+    examples: [{ input: "hello", output: "olleh" }, { input: "OpenAI", output: "IAnepO" }],
+    testCases: [{ input: "hello", expectedOutput: "olleh" }, { input: "OpenAI", expectedOutput: "IAnepO" }],
+    hints: [
+      { label: "Python — read input", code: `s = input()`, explanation: "input() reads a line from stdin. Whatever you type in the input panel will be passed here." },
+      { label: "Python — slice to reverse", code: `print(s[::-1])`, explanation: "s[::-1] is a slice with step -1, which reads the string backwards." },
+      { label: "Java — Scanner + StringBuilder", code: `Scanner sc = new Scanner(System.in);\nString s = sc.nextLine();\nSystem.out.println(new StringBuilder(s).reverse());`, explanation: "Scanner reads from stdin. StringBuilder has a built-in reverse() method." },
+      { label: "C++ — reverse()", code: `string s;\ncin >> s;\nreverse(s.begin(), s.end());\ncout << s;`, explanation: "std::reverse from <algorithm> reverses a string in-place using iterators." },
+    ],
+    starter: { Python: `# Read a string from input and print it reversed\ns = input()\n# Your code here\n`, Java: `import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        // Your code here\n    }\n}`, Cpp: `#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // Your code here\n    return 0;\n}` },
+  },
+  {
+    id: 5,
+    title: "Check Prime",
+    difficulty: "Medium",
+    description: `Read a number from input and print "Prime" if it is a prime number, or "Not Prime" otherwise.\n\nInput: A single integer N.\nOutput: "Prime" or "Not Prime".\n\nTip: Type your number in the stdin/input panel before running.`,
+    examples: [{ input: "7", output: "Prime" }, { input: "10", output: "Not Prime" }],
+    testCases: [{ input: "7", expectedOutput: "Prime" }, { input: "10", expectedOutput: "Not Prime" }, { input: "2", expectedOutput: "Prime" }, { input: "1", expectedOutput: "Not Prime" }],
+    hints: [
+      { label: "Read integer input", code: `n = int(input())`, explanation: "input() returns a string. Wrap it with int() to convert it to an integer." },
+      { label: "Edge case: numbers less than 2", code: `if n < 2:\n    print("Not Prime")`, explanation: "0 and 1 are not prime by definition. Handle this before the main loop." },
+      { label: "Only check up to √n", code: `for i in range(2, int(n**0.5) + 1):`, explanation: "If n has a factor larger than √n, it must also have one smaller. So checking up to √n is enough." },
+      { label: "If any divisor found → Not Prime", code: `if n % i == 0:\n    print("Not Prime")`, explanation: "If any number i divides n evenly, n is not prime." },
+    ],
+    starter: { Python: `# Read a number and check if it is prime\nn = int(input())\n# Your code here\n`, Java: `import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Your code here\n    }\n}`, Cpp: `#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Your code here\n    return 0;\n}` },
+  },
+]
+
+export const LANGUAGE_IDS = {
+  Python: 'python',
+  Java: 'java',
+  Cpp: 'cpp',
+}
